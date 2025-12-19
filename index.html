@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>محاكي نافس – اختبار 6 (مهارات نافس)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b2d5c; --blue2:#0f3b78; --gold:#d6b25e;
+      --bg:#f4f7fc; --card:#fff; --muted:#6b7a90;
+      --ok:rgba(34,197,94,.12); --okb:rgba(34,197,94,.25);
+      --bad:rgba(220,38,38,.10); --badb:rgba(220,38,38,.22);
+      --sel:rgba(214,178,94,.18); --selb:rgba(214,178,94,.55);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:"Tajawal",Arial,sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(214,178,94,.22), transparent 60%),
+        radial-gradient(800px 500px at 10% 0%, rgba(15,59,120,.18), transparent 55%),
+        var(--bg);
+      color:var(--blue);min-height:100vh;
+    }
+    header{background:#fff;border-bottom:1px solid rgba(0,0,0,.08);position:sticky;top:0;z-index:10}
+    .topbar{height:6px;background:linear-gradient(90deg,var(--gold),var(--blue2))}
+    .nav{
+      max-width:1100px;margin:auto;padding:12px 16px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
+    }
+    h1{margin:0;font-size:18px;font-weight:1000}
+    .btn{
+      border:0;cursor:pointer;padding:10px 12px;border-radius:12px;font-weight:1000;
+      font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btnGhost{background:rgba(214,178,94,.12);border:1px solid rgba(214,178,94,.45);color:var(--blue)}
+    .btnPrimary{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff}
+    .wrap{max-width:1100px;margin:auto;padding:16px}
+    .panel{
+      background:var(--card);border-radius:18px;border:1px solid rgba(11,45,92,.10);box-shadow:0 14px 30px rgba(11,45,92,.10);
+      margin-bottom:14px;overflow:hidden
+    }
+    .panelBody{padding:14px 16px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;
+      background:rgba(15,59,120,.06);border:1px solid rgba(15,59,120,.12);
+      color:var(--blue);font-weight:1000;font-size:13px
+    }
+    .muted{color:var(--muted);font-weight:900;font-size:13px}
+
+    .progress{height:10px;border-radius:999px;background:rgba(11,45,92,.10);overflow:hidden}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--blue2))}
+
+    .card{background:var(--card);border-radius:16px;border:1px solid rgba(11,45,92,.10);padding:14px;margin-top:12px}
+    .qTitle{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .opts{margin-top:10px;display:grid;gap:10px}
+    .opt{
+      display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;
+      padding:12px 14px;border:1px solid rgba(11,45,92,.15);border-radius:14px;cursor:pointer;background:#fff;
+      user-select:none;-webkit-user-select:none;touch-action:manipulation;
+    }
+    .opt input{margin-top:4px;transform:scale(1.2)}
+    .opt span{
+      min-width:0;line-height:1.9;font-weight:800;color:#22324a;
+      white-space:normal;word-break:keep-all;overflow-wrap:break-word
+    }
+    .opt.selected{background:var(--sel);border-color:var(--selb)}
+    .locked{opacity:.7;pointer-events:none}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .result{
+      display:none;margin-top:12px;padding:12px;border-radius:14px;background:var(--ok);border:1px solid var(--okb);
+      font-weight:1000
+    }
+    .danger{background:var(--bad)!important;border-color:var(--badb)!important}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar"></div>
+  <div class="nav">
+    <div>
+      <h1>محاكي نافس – اختبار 6 (مهارات نافس)</h1>
+      <div class="muted">نص طويل + 15 سؤالًا على مهارات الفهم، الاستنتاج، المفردات، وتنظيم المعلومات</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btnGhost" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
+      <button class="btn btnPrimary" id="startBtn">بدء الاختبار</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel">
+    <div class="panelBody">
+      <div class="badges">
+        <div class="badge" id="who">👤 الطالب: —</div>
+        <div class="badge" id="cls">🏫 الشعبة: —</div>
+        <div class="badge" id="timer">⏱️ الوقت: 15:00</div>
+        <div class="badge" id="answered">✅ مجاب: 0 / 15</div>
+      </div>
+      <div class="muted" style="margin-bottom:6px">
+        اقرأ النص مرة بهدوء، ثم ابدأ بالإجابة على الأسئلة دون استعجال.
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panelBody">
+      <strong>النص القرائي (قيمة تنظيم الوقت والتعلم):</strong>
+      <div style="margin-top:10px;line-height:2;font-weight:800;color:#22324a">
+        كان سامي طالبًا في الصف السادس، يحب اللعب مع أصدقائه، ولكنه كان يجد صعوبة في تنظيم
+        وقته بين الدراسة والراحة. كثيرًا ما يؤجِّل واجباته إلى آخر الليل، فيشعر بالتعب ويذهب
+        إلى المدرسة وهو غير مستعد، فيحصل على درجات أقل مما يتمنى. كان يعلم في قرارة نفسه أن
+        المشكلة ليست في صعوبة الدروس، بل في طريقة تعامله مع الوقت.
+        <br><br>
+        في أحد الأيام، أعلن المعلم عن اختبار مهم في الفهم القرائي، يشبه اختبارات قياس
+        المستوى، وأخبرهم أن من يتدرّب جيدًا ويتعلم كيف يقرأ النصوص بتركيز سيتقدم كثيرًا في
+        مستواه. جلس سامي مع والده تلك الليلة، فأخذ الوالد ورقة وقلمًا، ورسم له جدولًا بسيطًا
+        لليوم، قسمه إلى أوقات للصلاة، وأوقات للدراسة، وأخرى للراحة واللعب. قال له والده
+        بلطف: "يا بني، الوقت نعمة عظيمة، ومن أحسن استغلاله شعر بالراحة والإنجاز، ومن أضاعه
+        ندم يومًا ثمينًا بعد يوم."
+        <br><br>
+        في اليوم التالي، قرر سامي أن يجرّب هذا النظام الجديد بصدق. عاد من المدرسة، فاستراح
+        قليلًا، ثم بدأ بحل واجباته في وقت محدد، وبعدها خصص نصف ساعة لقراءة نصوص متنوعة في
+        اللغة العربية، بعضها عن الصحابة والتابعين، وبعضها عن العلماء وروّاد الاختراع. بدأ
+        يلاحظ أن قراءته تتحسن، وأنه صار يفهم الفكرة الرئيسة للنص بسرعة أكبر، ويستطيع أن
+        يستنتج معاني الكلمات من السياق دون أن يفتح المعجم.
+        <br><br>
+        ومع مرور الأسابيع، تغيَّر حال سامي؛ صار يحضر إلى المدرسة وقد أعدَّ دروسه، وازداد
+        تركيزه في الحصة، وارتفعت درجاته في الاختبارات. لم يعد يشعر بالخوف عند إعلان أي
+        اختبار، لأنه تعوّد على التدريب المنتظم، بدل الاعتماد على المذاكرة في آخر لحظة.
+        لاحظ معلّم اللغة العربية هذا التغيّر، فامتدح اجتهاده أمام زملائه، وقال لهم:
+        "إن التفوق ليس هدية عشوائية، بل ثمرة تنظيم الوقت، والتدرّب المستمر، والاستفادة من
+        كل فرصة للتعلم."
+        <br><br>
+        أدرك سامي أن تنظيم الوقت ليس مجرد جدول يُعلَّق على الجدار، بل هو التزام داخلي
+        وعادة يومية تحتاج إلى صبرٍ وإصرار. وعرف أن القراءة الواعية، والتعامل الجاد مع
+        الواجبات، والتدرّب على نماذج الاختبارات، كلها مفاتيح تعينه على النجاح، ليس في مادة
+        واحدة فقط، بل في حياته كلها.
+      </div>
+      <div class="muted" style="margin-top:8px">
+        ركّز على الفكرة الرئيسة، والأحداث، ومعاني الكلمات، ثم أجب عن الأسئلة الآتية:
+      </div>
+    </div>
+  </section>
+
+  <section class="panel locked" id="examArea">
+    <div class="panelBody">
+      <div id="questions"></div>
+
+      <div class="actions">
+        <button class="btn btnPrimary" id="submitBtn">تسليم الاختبار</button>
+        <button class="btn btnGhost" id="resetBtn" type="button">إعادة المحاولة</button>
+      </div>
+
+      <div class="result" id="resultBox"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // بيانات الطالب من الرابط أو localStorage
+  const params = new URLSearchParams(location.search);
+  const nameFromUrl = params.get("name");
+  const clsFromUrl  = params.get("cls");
+  const saved = JSON.parse(localStorage.getItem("studentData") || "null");
+  const studentName = nameFromUrl || (saved && saved.name) || "—";
+  const studentClass = clsFromUrl || (saved && saved.classroom) || "—";
+
+  document.getElementById("who").textContent = "👤 الطالب: " + studentName;
+  document.getElementById("cls").textContent = "🏫 الشعبة: " + studentClass;
+
+  // أسئلة محاكي نافس – مهارات متنوعة
+  const EXAM = [
+    {id:1, skill:"فهم مباشر", q:"ما المشكلة الرئيسة التي كان يعاني منها سامي؟",
+      choices:["عدم حب الدراسة","صعوبة النصوص","سوء تنظيم الوقت","قلة الكتب في المدرسة"], ans:2},
+    {id:2, skill:"فكرة رئيسة", q:"ما الفكرة الرئيسة للفقرة الأولى؟",
+      choices:["حب سامي للألعاب الإلكترونية","تأثير ضعف تنظيم الوقت على دراسة سامي","صعوبة أسئلة المعلم","قلة الواجبات المنزلية"], ans:1},
+    {id:3, skill:"تفاصيل", q:"ماذا فعل والد سامي لمساعدته؟",
+      choices:["اشترى له ألعابًا جديدة","أعطاه هاتفًا ذكيًا","رسم له جدولًا ينظم وقته","منعه من اللعب نهائيًا"], ans:2},
+    {id:4, skill:"استنتاج", q:"يمكن أن نستنتج من النص أن سامي قبل نصيحة والده لأنه:",
+      choices:["كان يريد إرضاء المعلم فقط","أدرك أن المشكلة في طريقته هو لا في الدروس","كان يخاف من زملائه","لم يكن يهتم بدرجاته",], ans:1},
+    {id:5, skill:"تنظيم معلومات", q:"أي ترتيب زمني صحيح للأحداث الآتية؟ (1) تطبيق سامي للجدول، (2) إعلان المعلم عن الاختبار، (3) حديث سامي مع والده.",
+      choices:[
+        "2 ثم 3 ثم 1",
+        "1 ثم 2 ثم 3",
+        "3 ثم 2 ثم 1",
+        "2 ثم 1 ثم 3"
+      ], ans:0},
+    {id:6, skill:"مفردات", q:"معنى كلمة «يندم» في عبارة: «ومن أضاعه ندم يومًا بعد يوم» هو:",
+      choices:["يفرح","يحزن ويتأسف","يتعجب","يفكر كثيرًا"], ans:1},
+    {id:7, skill:"استنتاج", q:"لماذا لم يعد سامي يشعر بالخوف عند إعلان الاختبارات؟",
+      choices:[
+        "لأنه أصبح يتجاهل الدراسة",
+        "لأنه صار يعتمد على زملائه",
+        "لأنه تعوّد على التدريب المنتظم والاستعداد المبكر",
+        "لأن المعلم خفّف الأسئلة"
+      ], ans:2},
+    {id:8, skill:"فهم عام", q:"ما نوع النص السابق؟",
+      choices:["نص حواري","نص إرشادي تعليمي في صورة قصة","نص شعري","نص إعلاني"], ans:1},
+    {id:9, skill:"مفردات", q:"المقصود بقول الكاتب: «الوقت نعمة عظيمة» هو أن:",
+      choices:[
+        "الوقت يمرّ ببطء شديد",
+        "الوقت شيء عادي لا قيمة له",
+        "الوقت فرصة ثمينة يجب استغلالها","الوقت سبب في تعب الإنسان"
+      ], ans:2},
+    {id:10, skill:"فكرة جزئية", q:"ما الهدف من قراءة سامي لنصوص عن الصحابة والعلماء؟",
+      choices:[
+        "لتمضية الوقت فقط",
+        "لتقوية مهارته في الفهم والاستنتاج",
+        "ليبتعد عن واجباته الأخرى",
+        "ليحصل على جوائز مادية"
+      ], ans:1},
+    {id:11, skill:"استنتاج", q:"يدل تغير حال سامي في المدرسة على أنه:",
+      choices:[
+        "توقف عن اللعب نهائيًا",
+        "أصبح يعتمد على غيره في الحل",
+        "جمع بين اللعب والدراسة بتنظيم الوقت",
+        "ترك جميع أنشطته المفضلة"
+      ], ans:2},
+    {id:12, skill:"مفردات", q:"معنى كلمة «التزام» في قول الكاتب: «تنظيم الوقت ليس مجرد جدول بل التزام داخلي» هو:",
+      choices:[
+        "إهمال","مواظبة وحرص","تساهل","تسلية"], ans:1},
+    {id:13, skill:"تفكير ناقد", q:"أي العبارات التالية تعبّر أفضل تعبير عن رسالة النص؟",
+      choices:[
+        "التفوق حظّ لا يمكن الحصول عليه بالتدريب",
+        "تنظيم الوقت والقراءة الواعية طريق للنجاح",
+        "الواجبات المدرسية مضيعة للوقت",
+        "اللعب أهم من الدراسة"
+      ], ans:1},
+    {id:14, skill:"تفسير", q:"ما المقصود بقول المعلم: «التفوق ثمرة تنظيم الوقت والتدرّب المستمر»؟",
+      choices:[
+        "التفوق يأتي بلا سبب","الجهد المستمر وتنظيم الوقت يؤديان إلى التفوق","لا علاقة بين الوقت والدراسة","النجاح يعتمد على ذكاء فطري فقط"], ans:1},
+    {id:15, skill:"تطبيق", q:"لو أراد الطالب أن يطبق ما في النص، فأي تصرّف يأتي أولًا؟",
+      choices:[
+        "إعداد جدول يومي متوازن بين الدراسة والراحة","الانتظار حتى موعد الاختبار ثم المذاكرة في ليلة واحدة",
+        "ترك حل الواجبات والاكتفاء بالاستماع في الحصة","الاعتماد على ملخصات زملائه فقط"], ans:0}
+  ];
+
+  const examArea   = document.getElementById("examArea");
+  const questionsWrap = document.getElementById("questions");
+  const timerEl    = document.getElementById("timer");
+  const answeredEl = document.getElementById("answered");
+  const bar        = document.getElementById("bar");
+  const resultBox  = document.getElementById("resultBox");
+  const startBtn   = document.getElementById("startBtn");
+
+  const DURATION_SEC = 15 * 60; // 15 دقيقة
+  let remaining = DURATION_SEC;
+  let timerId   = null;
+  let started   = false;
+  let submitted = false;
+
+  function fmt(sec){
+    const m = String(Math.floor(sec/60)).padStart(2,"0");
+    const s = String(sec%60).padStart(2,"0");
+    return `${m}:${s}`;
+  }
+
+  function buildExam(){
+    questionsWrap.innerHTML = EXAM.map(item=>{
+      const opts = item.choices.map((c, idx)=>`
+        <label class="opt">
+          <input type="radio" name="q${item.id}" value="${idx}">
+          <span>${c}</span>
+        </label>
+      `).join("");
+      return `
+        <div class="card q" data-id="${item.id}" data-ans="${item.ans}">
+          <div class="qTitle">
+            <strong>س${item.id}: ${item.q}</strong>
+            <span class="muted">المهارة: ${item.skill}</span>
+          </div>
+          <div class="opts">${opts}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function updateProgress(){
+    const total = EXAM.length;
+    const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+    answeredEl.textContent = `✅ مجاب: ${answered} / ${total}`;
+    const pct = Math.round((answered/total)*100);
+    bar.style.width = pct + "%";
+  }
+
+  function start(){
+    if(started) return;
+    started = true;
+    examArea.classList.remove("locked");
+    buildExam();
+    updateProgress();
+    timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+
+    timerId = setInterval(()=>{
+      remaining--;
+      timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+      if(remaining <= 0){
+        clearInterval(timerId);
+        remaining = 0;
+        timerEl.textContent = "⏱️ الوقت: 00:00";
+        submit(true);
+      }
+    }, 1000);
+  }
+
+  function submit(auto=false){
+    if(submitted) return;
+    submitted = true;
+    if(timerId) clearInterval(timerId);
+
+    const qs = Array.from(document.querySelectorAll(".q[data-id]"));
+    let score = 0;
+    const total = qs.length;
+
+    qs.forEach(q=>{
+      const id = q.dataset.id;
+      const ans = q.dataset.ans;
+      const chosen = (document.querySelector(`input[name="q${id}"]:checked`) || {}).value;
+      if(String(chosen) === String(ans)) score++;
+      else q.style.outline = "3px solid rgba(220,38,38,.35)";
+    });
+
+    const percent = Math.round((score/total)*100);
+    const level =
+      percent >= 90 ? "ممتاز" :
+      percent >= 75 ? "جيد جدًا" :
+      percent >= 60 ? "جيد" : "يحتاج دعم";
+
+    resultBox.style.display = "block";
+    resultBox.classList.toggle("danger", percent < 60);
+    resultBox.textContent =
+      (auto ? "⏰ انتهى الوقت! " : "✅ تم التسليم. ") +
+      `النتيجة: ${score} من ${total} (${percent}٪) — المستوى: ${level}`;
+
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    document.querySelectorAll('input[type="radio"]').forEach(i=>i.disabled=true);
+    document.getElementById("submitBtn").disabled = true;
+  }
+
+  function reset(){
+    if(timerId) clearInterval(timerId);
+    remaining = DURATION_SEC;
+    started = false;
+    submitted = false;
+
+    examArea.classList.add("locked");
+    questionsWrap.innerHTML = "";
+    resultBox.style.display = "none";
+    bar.style.width = "0%";
+    answeredEl.textContent = "✅ مجاب: 0 / " + EXAM.length;
+    timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  startBtn.addEventListener("click", start);
+
+  examArea.addEventListener("change",(e)=>{
+    if(e.target && e.target.matches('input[type="radio"]')){
+      const q = e.target.closest(".q");
+      if(!q) return;
+      q.querySelectorAll(".opt").forEach(l=>l.classList.remove("selected"));
+      e.target.closest(".opt").classList.add("selected");
+      updateProgress();
+    }
+  });
+
+  document.getElementById("submitBtn").addEventListener("click", ()=>submit(false));
+  document.getElementById("resetBtn").addEventListener("click", reset);
+
+  timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+</script>
+
+</body>
+</html>
